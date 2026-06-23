@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sleek Password Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="min-h-screen flex justify-center items-center bg-slate-950 text-slate-100 overflow-x-hidden relative">
+    
+    <!-- Background ambient glows -->
+    <div class="absolute top-1/4 left-1/4 w-[350px] h-[350px] bg-purple-600/10 rounded-full blur-[100px] bg-glow-violet -z-10 pointer-events-none"></div>
+    <div class="absolute bottom-1/4 right-1/4 w-[350px] h-[350px] bg-indigo-600/10 rounded-full blur-[100px] bg-glow-indigo -z-10 pointer-events-none"></div>
+
+    <!-- Main Card Container -->
+    <div class="wrapper relative z-10 w-full max-w-md mx-4 p-8 bg-slate-900/40 backdrop-blur-xl border border-slate-800/80 rounded-3xl shadow-2xl space-y-6">
+        
+        <h1 class="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-indigo-400 font-extrabold tracking-wider text-2xl text-center">
+            PASSWORD GENERATOR
+        </h1>
+
+        <!-- Output Box -->
+        <div class="relative flex items-center bg-slate-950/60 border border-slate-850 rounded-2xl px-4 py-4 group transition-all duration-300 focus-within:border-violet-500/50">
+            <input 
+                readonly 
+                placeholder="Password" 
+                data-passwordDisplay 
+                class="w-full bg-transparent text-xl font-mono-tech tracking-wider text-violet-200 outline-none placeholder-slate-650 pr-12 select-all"
+            />
+            
+            <!-- Copy button container -->
+            <div class="absolute right-3 flex items-center">
+                <span data-copymsg class="copy-tooltip absolute -top-8 right-0 bg-violet-600 text-white text-xs font-semibold px-2 py-1 rounded-md shadow-lg"></span>
+                <button data-copybtn class="p-2 text-slate-400 hover:text-violet-400 active:scale-90 transition-all cursor-pointer rounded-lg hover:bg-slate-800/30">  
+                    <i class="fa-regular fa-copy text-lg"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Input Control Panel -->
+        <div class="bg-slate-900/30 border border-slate-850 rounded-2xl p-6 space-y-6">
+            
+            <!-- Slider Header & Value -->
+            <div>
+                <div class="length flex justify-between items-center text-sm font-semibold text-slate-400">
+                    <p>Password Length</p>
+                    <span data-lengthNumber class="text-base font-mono-tech font-bold text-violet-400 bg-violet-500/10 px-2.5 py-0.5 rounded-md border border-violet-500/20">10</span>
+                </div>
+                <!-- Custom Range Slider -->
+                <input type="range" min="1" max="20" value="10" class="slider mt-3.5" id="myRange" step="1" data-lengthslider/>
+            </div>
+
+            <!-- Checkbox Options Grid -->
+            <div class="grid grid-cols-2 gap-4">
+                
+                <!-- Uppercase -->
+                <label class="custom-checkbox flex items-center gap-3 cursor-pointer group text-sm font-medium text-slate-350 select-none">
+                    <input type="checkbox" id="uppercase" class="sr-only">
+                    <div class="checkbox-box w-5 h-5 flex items-center justify-center rounded-md border border-slate-700 bg-slate-950/50 group-hover:border-violet-500 transition-all duration-200">
+                        <svg class="w-3.5 h-3.5 text-white opacity-0 scale-50 transition-all duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                        </svg>
+                    </div>
+                    <span>Uppercase</span>
+                </label>
+
+                <!-- Lowercase -->
+                <label class="custom-checkbox flex items-center gap-3 cursor-pointer group text-sm font-medium text-slate-355 select-none">
+                    <input type="checkbox" id="lowercase" class="sr-only">
+                    <div class="checkbox-box w-5 h-5 flex items-center justify-center rounded-md border border-slate-700 bg-slate-950/50 group-hover:border-violet-500 transition-all duration-200">
+                        <svg class="w-3.5 h-3.5 text-white opacity-0 scale-50 transition-all duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                        </svg>
+                    </div>
+                    <span>Lowercase</span>
+                </label>
+
+                <!-- Numbers -->
+                <label class="custom-checkbox flex items-center gap-3 cursor-pointer group text-sm font-medium text-slate-355 select-none">
+                    <input type="checkbox" id="numbers" class="sr-only">
+                    <div class="checkbox-box w-5 h-5 flex items-center justify-center rounded-md border border-slate-700 bg-slate-950/50 group-hover:border-violet-500 transition-all duration-200">
+                        <svg class="w-3.5 h-3.5 text-white opacity-0 scale-50 transition-all duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                        </svg>
+                    </div>
+                    <span>Numbers</span>
+                </label>
+
+                <!-- Symbols -->
+                <label class="custom-checkbox flex items-center gap-3 cursor-pointer group text-sm font-medium text-slate-355 select-none">
+                    <input type="checkbox" id="symbols" class="sr-only">
+                    <div class="checkbox-box w-5 h-5 flex items-center justify-center rounded-md border border-slate-700 bg-slate-950/50 group-hover:border-violet-500 transition-all duration-200">
+                        <svg class="w-3.5 h-3.5 text-white opacity-0 scale-50 transition-all duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                        </svg>
+                    </div>
+                    <span>Symbols</span>
+                </label>
+
+            </div>
+
+            <!-- Strength Container -->
+            <div class="flex items-center justify-between bg-slate-950/40 px-4 py-3.5 rounded-xl border border-slate-800/40">
+                <span class="text-sm font-semibold text-slate-400">Strength</span>
+                <div class="flex items-center gap-3">
+                    <!-- Text indicator -->
+                    <span data-strengthText class="text-xs font-bold uppercase tracking-wider text-slate-500 mr-1">Too Weak</span>
+                    <!-- 4-bar indicator -->
+                    <div class="flex gap-1" data-strengthBars>
+                        <div class="w-1.5 h-4 rounded-[2px] bg-slate-800 transition-all duration-300"></div>
+                        <div class="w-1.5 h-4 rounded-[2px] bg-slate-800 transition-all duration-300"></div>
+                        <div class="w-1.5 h-4 rounded-[2px] bg-slate-800 transition-all duration-300"></div>
+                        <div class="w-1.5 h-4 rounded-[2px] bg-slate-800 transition-all duration-300"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Generate Button -->
+            <button class="generatebutton w-full py-4 px-6 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 active:scale-[0.98] text-white font-bold rounded-xl shadow-lg shadow-violet-500/15 hover:shadow-violet-500/25 transition-all duration-200 flex items-center justify-center gap-2.5 group cursor-pointer">
+                Generate Password
+                <i class="fa-solid fa-arrow-right text-sm group-hover:translate-x-1 transition-transform duration-200"></i>
+            </button>
+        </div>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>
